@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>私人文化档案馆 · Personal Culture Archive</title>
+  <!-- Google Fonts: Noto Serif SC, Playfair Display, Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-paper: #F7F4ED;
+      --bg-ivory: #FDFBF6;
+      --text-main: #423B36;
+      --text-muted: #8A7F74;
+      --border-line: #DDD3C2;
+      --accent-brick: #B97868;
+      --accent-brick-hover: #A66556;
+      --tint-lavender: rgba(200, 190, 216, 0.32);
+      --tint-cream: rgba(240, 225, 169, 0.42);
+      --tint-sage: rgba(183, 194, 174, 0.35);
+      --solid-sage: #B7C2AE;
+      --solid-lavender: #C8BED8;
+      --solid-cream: #F0E1A9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(138, 127, 116, 0.16) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+      color: var(--text-main);
+      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .font-serif-cn {
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+    }
+
+    .font-serif-en {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* 复古双横线 */
+    .double-rule {
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      height: 5px;
+      width: 100%;
+    }
+
+    .rule-thin {
+      border-top: 1px solid var(--border-line);
+    }
+
+    .rule-dashed {
+      border-top: 1px dashed var(--border-line);
+    }
+
+    /* 栏目标题：英文斜体砖红色 + 中文深棕色粗体 基线对齐 */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .section-heading .en {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--accent-brick);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .section-heading .cn {
+      font-family: 'Noto Serif SC', 'Songti SC', serif;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* 封面硬偏移纸张阴影 */
+    .cover-shadow {
+      border-radius: 2px;
+      box-shadow: 2px 3px 0 rgba(66, 59, 54, 0.09);
+      border: 1px solid rgba(66, 59, 54, 0.08);
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .cover-tilt-1 { transform: rotate(-1.2deg); }
+    .cover-tilt-2 { transform: rotate(1.1deg); }
+    .cover-tilt-3 { transform: rotate(-0.6deg); }
+
+    /* 票根缺口样式（心愿抽屉入口） */
+    .ticket-stub {
+      position: relative;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-line);
+      border-radius: 3px;
+      padding: 18px 24px;
+      box-shadow: 2px 3px 0 rgba(66, 59, 54, 0.05);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ticket-stub:hover {
+      border-color: var(--accent-brick);
+      transform: translateY(-1px);
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      margin-top: -7px;
+      border-radius: 50%;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-line);
+    }
+
+    .ticket-stub::before {
+      left: -8px;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .ticket-stub::after {
+      right: -8px;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    /* 星期印章 */
+    .stamp-weekday {
+      display: inline-block;
+      border: 1.5px solid var(--accent-brick);
+      color: var(--accent-brick);
+      padding: 2px 8px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      transform: rotate(-4deg);
+      font-weight: 500;
+    }
+
+    /* 状态印章 */
+    .stamp-status {
+      display: inline-block;
+      border: 1px solid var(--accent-brick);
+      color: var(--accent-brick);
+      padding: 1px 7px;
+      font-size: 11px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* 鼠尾草绿书签（搁置） */
+    .bookmark-hold {
+      border-left: 3px solid var(--solid-sage);
+      background-color: var(--tint-sage);
+    }
+
+    /* ING 临时活动条 */
+    .ing-banner {
+      background-color: var(--tint-cream);
+      border: 1px solid rgba(185, 120, 104, 0.25);
+      border-radius: 3px;
+    }
+
+    /* 按钮 */
+    .btn-primary {
+      background-color: var(--accent-brick);
+      color: #FDFBF6;
+      border-radius: 3px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--accent-brick);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-brick-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-line);
+      border-radius: 3px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-brick);
+      color: var(--accent-brick);
+    }
+
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .btn-link:hover {
+      color: var(--accent-brick);
+    }
+
+    /* 胶囊标签 */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background-color: var(--text-main);
+      color: var(--bg-ivory);
+      border-color: var(--text-main);
+    }
+
+    .pill-brick.active {
+      background-color: var(--accent-brick);
+      border-color: var(--accent-brick);
+      color: var(--bg-ivory);
+    }
+
+    /* 纤细进度条 3px */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background-color: rgba(221, 211, 194, 0.7);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent-brick);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 输入框 */
+    .field-input {
+      width: 100%;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-line);
+      border-radius: 3px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent-brick);
+      background-color: var(--bg-ivory);
+    }
+
+    /* 弹窗遮罩 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(66, 59, 54, 0.38);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+
+    .modal-sheet {
+      background-color: var(--bg-ivory);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      border: 1px solid var(--border-line);
+      box-shadow: 0 -4px 20px rgba(66, 59, 54, 0.12);
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .modal-sheet {
+        border-radius: 4px;
+        box-shadow: 4px 6px 0 rgba(66, 59, 54, 0.12);
+        padding: 26px 28px;
+      }
+    }
+
+    /* 移动端底部导航 */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(253, 251, 246, 0.96);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid var(--border-line);
+      z-index: 40;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .nav-item.active {
+      color: var(--accent-brick);
+      font-weight: 500;
+    }
+
+    /* 桌面端顶部导航 */
+    .desktop-nav-link {
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .desktop-nav-link.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent-brick);
+      font-weight: 500;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast 轻提示 */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background-color: var(--text-main);
+      color: var(--bg-ivory);
+      padding: 7px 16px;
+      border-radius: 3px;
+      font-size: 12px;
+      box-shadow: 2px 3px 0 rgba(66, 59, 54, 0.18);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast 轻提示容器 -->
+  <div id="toast-container"></div>
+
+  <!-- 顶部栏（移动端简化，桌面端包含主导航） -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border-line)]" style="background: rgba(247, 244, 237, 0.94); backdrop-filter: blur(6px);">
+    <div class="max-w-[960px] mx-auto px-4 md:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- 档案馆名称（点击可编辑） -->
+      <button id="btn-archive-title" class="flex items-baseline gap-2 text-left cursor-pointer group" title="点击修改档案馆名称">
+        <span id="header-archive-name" class="font-serif-cn font-bold text-[15px] md:text-[16px] text-[var(--text-main)] group-hover:text-[var(--accent-brick)] transition-colors">私人文化档案馆</span>
+        <span class="hidden sm:inline font-serif-en italic text-[11px] text-[var(--text-muted)] tracking-wider">Archive</span>
+      </button>
+
+      <!-- 桌面端主导航 -->
+      <nav class="hidden md:flex items-center gap-6" id="desktop-nav">
+        <span class="desktop-nav-link active" data-tab="home">今日</span>
+        <span class="desktop-nav-link" data-tab="wishlist">心愿</span>
+        <span class="desktop-nav-link" data-tab="library">阅读与收听</span>
+        <span class="desktop-nav-link" data-tab="screening">观看与游戏</span>
+        <span class="desktop-nav-link" data-tab="insights">回顾</span>
+      </nav>
+
+      <!-- 右侧便捷入口 -->
+      <div class="flex items-center gap-2">
+        <button id="btn-global-search" class="btn-outline !px-2.5 !py-1.5 text-[12px]" title="全局搜索">🔍</button>
+        <button id="btn-quick-add" class="btn-primary !px-3 !py-1.5 text-[12px]">+ 添加</button>
+        <button id="btn-settings" class="btn-outline !px-2.5 !py-1.5 text-[12px]" title="设置与备份">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容容器 -->
+  <main id="app-main" class="max-w-[960px] mx-auto px-4 md:px-6 pt-5 pb-24 md:pb-16 min-h-[75vh]">
+    <!-- 由 JavaScript 动态渲染 -->
+  </main>
+
+  <!-- 页脚落款 -->
+  <footer class="max-w-[960px] mx-auto px-4 md:px-6 pb-24 md:pb-12 pt-6 text-center">
+    <div class="rule-thin mb-5"></div>
+    <p class="font-serif-en italic text-[13px] text-[var(--text-muted)] tracking-wider">❦ kept slowly, for no one but you ❦</p>
+  </footer>
+
+  <!-- 移动端底部固定导航 -->
+  <nav class="mobile-nav md:hidden" id="mobile-nav">
+    <div class="nav-item active" data-tab="home">
+      <span class="text-[15px]">❦</span>
+      <span>今日</span>
+    </div>
+    <div class="nav-item" data-tab="wishlist">
+      <span class="text-[15px]">✦</span>
+      <span>心愿</span>
+    </div>
+    <div class="nav-item" data-tab="library">
+      <span class="text-[15px]">♪</span>
+      <span>阅听</span>
+    </div>
+    <div class="nav-item" data-tab="screening">
+      <span class="text-[15px]">◈</span>
+      <span>观游</span>
+    </div>
+    <div class="nav-item" data-tab="insights">
+      <span class="text-[15px]">♥</span>
+      <span>回顾</span>
+    </div>
+  </nav>
+
+  <!-- 弹窗挂载点 -->
+  <div id="modal-root"></div>
+
+  <script>
+    // =========================================================================
+    // 01. 核心数据模型与常量定义
+    // =========================================================================
+    const STORAGE_KEY = 'personal_culture_archive_v1';
+
+    const MEDIA_CONFIG = {
+      book:        { label: '书籍', en: 'Book',        group: 'library',   bg: '#EAE2D3', statusVerb: { wishlist: '想读', in_progress: '在读', completed: '已读', on_hold: '搁置', dropped: '弃读' }, unit: '页', primaryAct: '继续阅读', completeAct: '更新进度' },
+      podcast:     { label: '播客', en: 'Podcast',     group: 'library',   bg: '#E2E6E0', statusVerb: { wishlist: '想听', in_progress: '在听', completed: '听完', on_hold: '搁置', dropped: '弃听' }, unit: '分钟', primaryAct: '继续收听', completeAct: '听完了' },
+      article:     { label: '文章', en: 'Article',     group: 'library',   bg: '#E6E0E8', statusVerb: { wishlist: '想读', in_progress: '在读', completed: '已读', on_hold: '搁置', dropped: '弃读' }, unit: '%', primaryAct: '继续阅读', completeAct: '读完了' },
+      film:        { label: '电影', en: 'Film',        group: 'screening', bg: '#E8DBD6', statusVerb: { wishlist: '想看', in_progress: '在看', completed: '看完', on_hold: '搁置', dropped: '弃看' }, unit: '分钟', primaryAct: '开始观看', completeAct: '看完了' },
+      series:      { label: '剧集', en: 'Series',      group: 'screening', bg: '#DFDFE8', statusVerb: { wishlist: '想看', in_progress: '在看', completed: '看完', on_hold: '搁置', dropped: '弃看' }, unit: '集', primaryAct: '观看第N集', completeAct: '看完本集' },
+      documentary: { label: '纪录片', en: 'Documentary', group: 'screening', bg: '#DFE6DF', statusVerb: { wishlist: '想看', in_progress: '在看', completed: '看完', on_hold: '搁置', dropped: '弃看' }, unit: '集', primaryAct: '开始观看', completeAct: '看完了' },
+      video:       { label: '视频', en: 'Video',       group: 'screening', bg: '#EAE3D2', statusVerb: { wishlist: '想看', in_progress: '在看', completed: '看完', on_hold: '搁置', dropped: '弃看' }, unit: '分钟', primaryAct: '开始观看', completeAct: '看完了' },
+      game:        { label: '游戏', en: 'Game',        group: 'screening', bg: '#E4DFEA', statusVerb: { wishlist: '想玩', in_progress: '在玩', completed: '已通关', on_hold: '搁置', dropped: '弃玩' }, unit: '%', primaryAct: '继续游戏', completeAct: '更新进度' },
+      comic:       { label: '漫画', en: 'Comic',       group: 'screening', bg: '#EFE6CE', statusVerb: { wishlist: '想看', in_progress: '在看', completed: '看完', on_hold: '搁置', dropped: '弃看' }, unit: '话', primaryAct: '阅读下一话', completeAct: '更新进度' }
+    };
+
+    const STATUS_LABELS = {
+      wishlist: '心愿',
+      in_progress: '进行中',
+      completed: '已完成',
+      on_hold: '暂时搁置',
+      dropped: '已放弃'
+    };
+
+    const WEEKDAYS_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const WEEKDAYS_CN = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+    // 初始空状态（不预置任何虚假数据）
+    const defaultData = () => ({
+      works: [],
+      logs: [],
+      ingActivities: [],
+      settings: {
+        archiveName: '私人文化档案馆'
+      }
+    });
+
+    let state = {
+      data: loadData(),
+      activeTab: 'home',
+      homeRange: 'today', // today | week | month
+      selectedDate: getTodayStr(),
+      selectedMonth: getTodayStr().slice(0, 7),
+      inlineProgressId: null, // 当前在首页展开进度输入的作品 ID
+      // Library / Screening 筛选状态
+      libFilter: { type: 'all', status: 'all', query: '', sort: 'updated', view: 'grid', lang: 'all', country: 'all', year: 'all', platform: 'all', advOpen: false },
+      scrFilter: { type: 'all', status: 'all', query: '', sort: 'updated', view: 'grid', lang: 'all', country: 'all', year: 'all', platform: 'all', advOpen: false },
+      wishFilter: { type: 'all', query: '', sort: 'created' },
+      // Insights 时间范围
+      insightsRange: 'month', // week | month | year | custom
+      insightsStart: getTodayStr().slice(0, 7) + '-01',
+      insightsEnd: getTodayStr()
+    };
+
+    // =========================================================================
+    // 02. 工具函数
+    // =========================================================================
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultData();
+        const parsed = JSON.parse(raw);
+        return {
+          works: Array.isArray(parsed.works) ? parsed.works : [],
+          logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          ingActivities: Array.isArray(parsed.ingActivities) ? parsed.ingActivities : [],
+          settings: { archiveName: (parsed.settings && parsed.settings.archiveName) || '私人文化档案馆' }
+        };
+      } catch (e) {
+        return defaultData();
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {
+        showToast('保存失败，本地存储空间可能已满');
+      }
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getNowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatDateCN(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${m}月${d}日`;
+    }
+
+    function getWeekdayInfo(dateStr) {
+      const dt = new Date(dateStr + 'T12:00:00');
+      const idx = dt.getDay();
+      return { en: WEEKDAYS_EN[idx], cn: WEEKDAYS_CN[idx] };
+    }
+
+    function addDays(dateStr, delta) {
+      const dt = new Date(dateStr + 'T12:00:00');
+      dt.setDate(dt.getDate() + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function getWeekRange(dateStr) {
+      const dt = new Date(dateStr + 'T12:00:00');
+      const day = dt.getDay();
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      const mon = new Date(dt);
+      mon.setDate(dt.getDate() + diffToMon);
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(mon);
+        cur.setDate(mon.getDate() + i);
+        dates.push(`${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`);
+      }
+      return dates;
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function getMediaVerb(type, status) {
+      const cfg = MEDIA_CONFIG[type] || MEDIA_CONFIG.book;
+      return cfg.statusVerb[status] || STATUS_LABELS[status] || status;
+    }
+
+    function formatProgressText(w) {
+      const prog = w.progress || {};
+      const unit = prog.unit || (MEDIA_CONFIG[w.type] && MEDIA_CONFIG[w.type].unit) || '';
+      if (w.type === 'series' || (w.type === 'documentary' && w.total > 1)) {
+        const cur = Number(prog.current) || 0;
+        const seasonPrefix = w.season ? `第 ${w.season} 季 · ` : '';
+        return w.total ? `${seasonPrefix}已看 ${cur} / ${w.total} 集` : `${seasonPrefix}已看 ${cur} 集`;
+      }
+      if (prog.mode === 'text' && prog.text) {
+        return prog.text;
+      }
+      if (prog.current !== undefined && prog.current !== null && prog.current !== '') {
+        if (w.total) {
+          const pct = Math.min(100, Math.round((Number(prog.current) / Number(w.total)) * 100));
+          return `${prog.current} / ${w.total} ${unit} (${pct}%)`;
+        }
+        return `${prog.current} ${unit}`;
+      }
+      if (w.status === 'completed') return '已完成';
+      return '尚未记录进度';
+    }
+
+    function getProgressPercent(w) {
+      if (!w.total || Number(w.total) <= 0) return null;
+      const cur = Number((w.progress && w.progress.current) || 0);
+      if (w.status === 'completed') return 100;
+      return Math.min(100, Math.max(0, Math.round((cur / Number(w.total)) * 100)));
+    }
+
+    function renderCover(w, sizeClass = 'w-14 h-20', extraClass = '') {
+      const cfg = MEDIA_CONFIG[w.type] || MEDIA_CONFIG.book;
+      if (w.coverUrl) {
+        return `<div class="${sizeClass} cover-shadow shrink-0 ${extraClass}">
+          <img src="${esc(w.coverUrl)}" alt="${esc(w.title)}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col justify-between p-1.5 text-center\\' style=\\'background:${cfg.bg}\\'><span class=\\'font-serif-en italic text-[9px] text-[var(--text-muted)]\\'>${cfg.en}</span><span class=\\'font-serif-cn text-[11px] font-bold leading-tight text-[var(--text-main)] line-clamp-2\\'>${esc(w.title)}</span><span class=\\'text-[9px] text-[var(--text-muted)] truncate\\'>${esc(w.creator || '')}</span></div>'">
+        </div>`;
+      }
+      return `<div class="${sizeClass} cover-shadow shrink-0 flex flex-col justify-between p-1.5 text-center ${extraClass}" style="background-color:${cfg.bg};">
+        <span class="font-serif-en italic text-[9px] text-[var(--text-muted)] tracking-wider">${cfg.en}</span>
+        <span class="font-serif-cn text-[11px] font-bold leading-tight text-[var(--text-main)] line-clamp-3">${esc(w.title)}</span>
+        <span class="text-[9px] text-[var(--text-muted)] truncate">${esc(w.creator || '')}</span>
+      </div>`;
+    }
+
+    // 产生正式足迹
+    function addFormalLog(workId, content, date = getTodayStr(), time = getNowTimeStr(), extra = {}) {
+      const log = {
+        id: uid('log'),
+        workId,
+        date,
+        time,
+        content,
+        episode: extra.episode || null,
+        isPodcastComplete: Boolean(extra.isPodcastComplete),
+        createdAt: Date.now()
+      };
+      state.data.logs.push(log);
+      saveData();
+      return log;
+    }
+
+    // =========================================================================
+    // 03. 视图渲染主入口
+    // =========================================================================
+    function render() {
+      document.getElementById('header-archive-name').textContent = state.data.settings.archiveName || '私人文化档案馆';
+      document.title = `${state.data.settings.archiveName || '私人文化档案馆'} · Personal Culture Archive`;
+
+      // 更新导航高亮
+      document.querySelectorAll('[data-tab]').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === state.activeTab);
+      });
+
+      const main = document.getElementById('app-main');
+      if (state.activeTab === 'home') {
+        main.innerHTML = renderHomeView();
+      } else if (state.activeTab === 'wishlist') {
+        main.innerHTML = renderWishlistView();
+      } else if (state.activeTab === 'library') {
+        main.innerHTML = renderCollectionView('library');
+      } else if (state.activeTab === 'screening') {
+        main.innerHTML = renderCollectionView('screening');
+      } else if (state.activeTab === 'insights') {
+        main.innerHTML = renderInsightsView();
+      }
+      bindDynamicEvents();
+    }
+
+    // =========================================================================
+    // 04. Home · 今日视图
+    // =========================================================================
+    function renderHomeView() {
+      const isToday = state.selectedDate === getTodayStr();
+      const wk = getWeekdayInfo(state.selectedDate);
+      const year = state.selectedDate.slice(0, 4);
+
+      const masthead = `
+        <section class="text-center pt-2 pb-5">
+          <div class="text-[10px] tracking-[0.26em] text-[var(--text-muted)] uppercase mb-2">PERSONAL CULTURE ARCHIVE</div>
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            <h1 class="font-serif-cn font-bold text-[30px] md:text-[36px] text-[var(--text-main)] leading-none tracking-tight">${formatDateCN(state.selectedDate)}</h1>
+            <span class="font-serif-en italic text-[20px] text-[var(--text-muted)]">${year}</span>
+            <span class="stamp-weekday">${wk.en} · ${wk.cn}</span>
+          </div>
+          <div class="double-rule mt-5 mb-4"></div>
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <button class="pill pill-brick ${state.homeRange === 'today' ? 'active' : ''}" data-home-range="today">Today 今日</button>
+            <button class="pill pill-brick ${state.homeRange === 'week' ? 'active' : ''}" data-home-range="week">This Week 本周</button>
+            <button class="pill pill-brick ${state.homeRange === 'month' ? 'active' : ''}" data-home-range="month">This Month 本月</button>
+          </div>
+          ${state.homeRange === 'today' ? `
+            <div class="flex items-center justify-center gap-4 mt-3 text-[12px] text-[var(--text-muted)]">
+              <button class="btn-link !no-underline" id="btn-prev-day">← 前一天</button>
+              ${!isToday ? `<button class="btn-link text-[var(--accent-brick)]" id="btn-go-today">回到今天</button>` : `<span class="text-[11px] opacity-70">今天</span>`}
+              <button class="btn-link !no-underline" id="btn-next-day">后一天 →</button>
+            </div>
+          ` : ''}
+        </section>
+      `;
+
+      if (state.homeRange === 'week') {
+        return masthead + renderThisWeekSection();
+      }
+      if (state.homeRange === 'month') {
+        return masthead + renderThisMonthSection();
+      }
+
+      // Today 视图：Continue + Today's Log (含 ING) + The Drawer
+      const inProgressWorks = state.data.works
+        .filter(w => w.status === 'in_progress')
+        .sort((a, b) => (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999));
+
+      const wishlistCount = state.data.works.filter(w => w.status === 'wishlist').length;
+
+      const continueHtml = `
+        <section class="mt-4">
+          <div class="section-heading">
+            <span class="en">Continue</span>
+            <span class="cn">接着来</span>
+            <span class="ml-auto text-[11px] text-[var(--text-muted)]">${inProgressWorks.length ? inProgressWorks.length + ' 部进行中' : ''}</span>
+          </div>
+          ${inProgressWorks.length === 0 ? `
+            <div class="py-8 text-center text-[var(--text-muted)]">
+              <p class="font-serif-cn text-[14px] mb-1">此刻没有正在进行的作品。</p>
+              <p class="text-[12px] opacity-80">空白也是一种日子，不必补交作业。</p>
+              <button class="btn-outline mt-4" onclick="openQuickAddModal()">+ 记下一部想开始的作品</button>
+            </div>
+          ` : `
+            <div>
+              ${inProgressWorks.map((w, idx) => renderContinueRow(w, idx, inProgressWorks.length)).join('')}
+            </div>
+          `}
+        </section>
+      `;
+
+      const dayLogs = state.data.logs
+        .filter(l => l.date === state.selectedDate)
+        .sort((a, b) => (b.time || '').localeCompare(a.time || ''));
+
+      const ingList = isToday ? state.data.ingActivities : [];
+
+      const logsHtml = `
+        <section class="mt-9">
+          <div class="section-heading">
+            <span class="en">Today’s Log</span>
+            <span class="cn">今日足迹</span>
+            <button class="btn-link ml-auto" id="btn-backfill-log">+ 补录足迹</button>
+          </div>
+          ${ingList.length > 0 ? `
+            <div class="space-y-2 mb-4">
+              ${ingList.map(ing => {
+                const w = state.data.works.find(x => x.id === ing.workId);
+                if (!w) return '';
+                return `
+                  <div class="ing-banner px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="inline-block px-1.5 py-0.5 text-[10px] font-serif-en italic bg-[#E8C96D]/40 text-[var(--text-main)] border border-[#B97868]/30 rounded-[2px]">ing</span>
+                      <span class="text-[13px] truncate">正在 ${esc(ing.actionLabel)} <strong class="font-medium cursor-pointer underline-offset-2 hover:underline" onclick="openWorkDetail('${w.id}')">${esc(w.title)}</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button class="btn-primary !py-1 !px-2.5 !text-[11px]" onclick="completeIng('${ing.id}')">完成并记录</button>
+                      <button class="btn-link !text-[11px]" onclick="dismissIng('${ing.id}')">撤下</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          ${dayLogs.length === 0 && ingList.length === 0 ? `
+            <div class="py-7 text-center text-[var(--text-muted)] text-[12px]">
+              <p>这一天还没有留下足迹。</p>
+              <p class="mt-1 opacity-75">不打卡，不计时。只是回头看看。</p>
+            </div>
+          ` : `
+            <div>
+              ${dayLogs.map(log => {
+                const w = state.data.works.find(x => x.id === log.workId);
+                const title = w ? w.title : '已删除的作品';
+                return `
+                  <div class="flex items-baseline gap-3 py-2.5 rule-dashed first:border-t-0">
+                    <span class="font-serif-en text-[12px] text-[var(--text-muted)] shrink-0 w-11">${esc(log.time || '--:--')}</span>
+                    <div class="flex-1 min-w-0 text-[13px]">
+                      <span class="font-medium cursor-pointer hover:text-[var(--accent-brick)]" onclick="${w ? `openWorkDetail('${w.id}')` : ''}">${esc(title)}</span>
+                      <span class="text-[var(--text-muted)] ml-1.5">${esc(log.content)}</span>
+                    </div>
+                    <button class="btn-link !text-[11px] shrink-0" onclick="openEditLogModal('${log.id}')">编辑</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+      `;
+
+      const drawerHtml = wishlistCount > 0 ? `
+        <section class="mt-9">
+          <div class="ticket-stub flex items-center justify-between" onclick="switchTab('wishlist')">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-serif-en italic text-[17px] text-[var(--accent-brick)]">The Drawer</span>
+                <span class="font-serif-cn font-bold text-[14px]">心愿抽屉</span>
+              </div>
+              <p class="text-[12px] text-[var(--text-muted)] mt-0.5">静静躺着 ${wishlistCount} 部想读、想看、想听或想玩的作品</p>
+            </div>
+            <span class="font-serif-en italic text-[13px] text-[var(--accent-brick)]">打开 →</span>
+          </div>
+        </section>
+      ` : '';
+
+      return masthead + continueHtml + logsHtml + drawerHtml;
+    }
+
+    function renderContinueRow(w, idx, totalCount) {
+      const cfg = MEDIA_CONFIG[w.type] || MEDIA_CONFIG.book;
+      const pct = getProgressPercent(w);
+      const isInlineOpen = state.inlineProgressId === w.id;
+      const nextEp = (Number((w.progress && w.progress.current) || 0) + 1);
+
+      let primaryLabel = cfg.primaryAct;
+      let completeLabel = cfg.completeAct;
+      if (w.type === 'series' || (w.type === 'documentary' && w.total > 1)) {
+        primaryLabel = `观看第 ${nextEp} 集`;
+        completeLabel = '看完本集';
+      }
+
+      return `
+        <div class="py-3.5 ${idx > 0 ? 'rule-thin' : ''}">
+          <div class="flex gap-3.5 items-start">
+            <div class="cursor-pointer" onclick="openWorkDetail('${w.id}')">
+              ${renderCover(w, 'w-14 h-20')}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif-cn font-bold text-[15px] leading-snug cursor-pointer hover:text-[var(--accent-brick)] truncate" onclick="openWorkDetail('${w.id}')">${esc(w.title)}</h3>
+                <div class="flex items-center gap-1 shrink-0 text-[11px] text-[var(--text-muted)]">
+                  ${idx > 0 ? `<button class="hover:text-[var(--accent-brick)] px-1" title="上移" onclick="moveWorkOrder('${w.id}', -1)">↑</button>` : ''}
+                  ${idx < totalCount - 1 ? `<button class="hover:text-[var(--accent-brick)] px-1" title="下移" onclick="moveWorkOrder('${w.id}', 1)">↓</button>` : ''}
+                </div>
+              </div>
+              ${w.originalTitle ? `<div class="text-[11px] text-[var(--text-muted)] truncate mt-0.5">${esc(w.originalTitle)}</div>` : ''}
+              <div class="text-[12px] text-[var(--text-muted)] mt-0.5 truncate">
+                ${cfg.label}${w.creator ? ' · ' + esc(w.creator) : ''}${w.year ? ' · ' + esc(w.year) : ''}
+              </div>
+              <div class="text-[12px] text-[var(--text-main)] mt-1.5 flex items-center justify-between gap-2">
+                <span>${formatProgressText(w)}</span>
+                ${pct !== null ? `<span class="text-[11px] text-[var(--text-muted)]">${pct}%</span>` : ''}
+              </div>
+              ${pct !== null ? `<div class="progress-track mt-1"><div class="progress-fill" style="width:${pct}%"></div></div>` : ''}
+
+              <div class="flex items-center gap-2 flex-wrap mt-2.5">
+                <button class="btn-primary !py-1 !px-2.5 !text-[11px]" onclick="startIng('${w.id}', '${esc(primaryLabel)}')">${primaryLabel}</button>
+                <button class="btn-outline !py-1 !px-2.5 !text-[11px]" onclick="handleQuickComplete('${w.id}')">${completeLabel}</button>
+                <button class="btn-link !text-[11px]" onclick="changeWorkStatus('${w.id}', 'on_hold')">搁置</button>
+              </div>
+            </div>
+          </div>
+
+          ${isInlineOpen ? `
+            <div class="mt-3 p-3 bg-[var(--bg-ivory)] border border-[var(--border-line)] rounded-[3px]">
+              <div class="flex items-center gap-2 flex-wrap">
+                <input type="text" id="inline-prog-input-${w.id}" class="field-input flex-1 min-w-[120px]" placeholder="输入当前位置（如页码、百分比或章节）" value="${esc((w.progress && (w.progress.current ?? w.progress.text)) || '')}">
+                <button class="btn-primary" onclick="saveInlineProgress('${w.id}')">保存并记录足迹</button>
+                <button class="btn-link" onclick="toggleInlineProgress(null)">取消</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 05. Home · This Week & This Month
+    // =========================================================================
+    function renderThisWeekSection() {
+      const weekDates = getWeekRange(state.selectedDate);
+      const weekLogs = state.data.logs.filter(l => weekDates.includes(l.date));
+      const touchedIds = new Set(weekLogs.map(l => l.workId));
+      const completedPodcasts = weekLogs.filter(l => l.isPodcastComplete).length;
+      const completedWorks = state.data.works.filter(w => w.completedDate && weekDates.includes(w.completedDate)).length;
+
+      const countsByDay = weekDates.map(d => weekLogs.filter(l => l.date === d).length);
+      const maxCount = Math.max(1, ...countsByDay);
+
+      const mediaCounts = {};
+      weekLogs.forEach(l => {
+        const w = state.data.works.find(x => x.id === l.workId);
+        const key = w ? MEDIA_CONFIG[w.type].label : '其他';
+        mediaCounts[key] = (mediaCounts[key] || 0) + 1;
+      });
+
+      const touchedWorks = [...touchedIds].map(id => state.data.works.find(w => w.id === id)).filter(Boolean);
+
+      return `
+        <section class="mt-4">
+          <div class="section-heading">
+            <span class="en">This Week</span>
+            <span class="cn">本周回顾</span>
+            <span class="ml-auto text-[11px] text-[var(--text-muted)]">${weekDates[0].slice(5)} — ${weekDates[6].slice(5)}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center py-3 border-b border-[var(--border-line)]">
+            <div><div class="font-serif-cn font-bold text-[22px]">${touchedIds.size}</div><div class="text-[11px] text-[var(--text-muted)]">接触作品</div></div>
+            <div><div class="font-serif-cn font-bold text-[22px]">${completedWorks}</div><div class="text-[11px] text-[var(--text-muted)]">完成作品</div></div>
+            <div><div class="font-serif-cn font-bold text-[22px]">${completedPodcasts}</div><div class="text-[11px] text-[var(--text-muted)]">听完播客</div></div>
+          </div>
+
+          <div class="mt-6">
+            <div class="text-[12px] text-[var(--text-muted)] mb-3">每日文化足迹分布</div>
+            <div class="grid grid-cols-7 gap-2 items-end h-20 pt-2">
+              ${weekDates.map((d, i) => {
+                const c = countsByDay[i];
+                const h = c === 0 ? 4 : Math.max(12, Math.round((c / maxCount) * 60));
+                const dayLabel = ['一', '二', '三', '四', '五', '六', '日'][i];
+                return `<div class="flex flex-col items-center gap-1 cursor-pointer" onclick="jumpToDate('${d}')">
+                  <div class="w-full max-w-[26px] rounded-[2px]" style="height:${h}px; background:${c ? 'var(--accent-brick)' : 'var(--border-line)'}; opacity:${c ? '0.85' : '0.4'};" title="${d}: ${c} 条足迹"></div>
+                  <span class="text-[11px] text-[var(--text-muted)]">${dayLabel}</span>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${Object.keys(mediaCounts).length ? `
+            <div class="mt-6 flex flex-wrap gap-2">
+              ${Object.entries(mediaCounts).map(([k, v]) => `<span class="pill !cursor-default">${k} · ${v}</span>`).join('')}
+            </div>
+          ` : ''}
+
+          ${touchedWorks.length ? `
+            <div class="mt-6">
+              <div class="text-[12px] text-[var(--text-muted)] mb-3">本周封面拼贴</div>
+              <div class="flex flex-wrap gap-3">
+                ${touchedWorks.map((w, i) => `<div class="cursor-pointer ${['cover-tilt-1','cover-tilt-2','cover-tilt-3'][i % 3]}" onclick="openWorkDetail('${w.id}')">${renderCover(w, 'w-16 h-24')}</div>`).join('')}
+              </div>
+            </div>
+          ` : `<div class="py-8 text-center text-[var(--text-muted)] text-[12px]">这一周还没有足迹，空白也是一种日子。</div>`}
+        </section>
+      `;
+    }
+
+    function renderThisMonthSection() {
+      const [yr, mo] = state.selectedMonth.split('-').map(Number);
+      const monthLogs = state.data.logs.filter(l => l.date.startsWith(state.selectedMonth));
+      const touchedIds = new Set(monthLogs.map(l => l.workId));
+      const daysInMonth = new Date(yr, mo, 0).getDate();
+      const firstDayWeek = new Date(yr, mo - 1, 1).getDay();
+      const offset = firstDayWeek === 0 ? 6 : firstDayWeek - 1;
+
+      const dayMap = {};
+      monthLogs.forEach(l => { dayMap[l.date] = (dayMap[l.date] || 0) + 1; });
+
+      const touchedWorks = [...touchedIds].map(id => state.data.works.find(w => w.id === id)).filter(Boolean);
+
+      return `
+        <section class="mt-4">
+          <div class="section-heading">
+            <span class="en">This Month</span>
+            <span class="cn">${yr} 年 ${mo} 月刊</span>
+            <div class="ml-auto flex items-center gap-2 text-[12px]">
+              <button class="btn-link !no-underline" onclick="shiftMonth(-1)">←</button>
+              <button class="btn-link !no-underline" onclick="shiftMonth(1)">→</button>
+            </div>
+          </div>
+
+          <div class="mt-2">
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] text-[var(--text-muted)] mb-2">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1">
+              ${Array(offset).fill('<div></div>').join('')}
+              ${Array.from({ length: daysInMonth }, (_, i) => {
+                const day = i + 1;
+                const dStr = `${state.selectedMonth}-${String(day).padStart(2, '0')}`;
+                const cnt = dayMap[dStr] || 0;
+                return `<button class="h-10 rounded-[2px] border flex flex-col items-center justify-center text-[12px] ${cnt ? 'border-[var(--accent-brick)]/40 bg-[var(--tint-cream)] cursor-pointer font-medium' : 'border-transparent text-[var(--text-muted)] opacity-60 cursor-default'}" ${cnt ? `onclick="jumpToDate('${dStr}')"` : ''}>
+                  <span>${day}</span>
+                  ${cnt ? `<span class="w-1 h-1 rounded-full bg-[var(--accent-brick)] mt-0.5"></span>` : ''}
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${touchedWorks.length ? `
+            <div class="mt-7">
+              <div class="text-[12px] text-[var(--text-muted)] mb-3">本月封面墙（${touchedWorks.length} 部）</div>
+              <div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+                ${touchedWorks.map(w => `<div class="cursor-pointer" onclick="openWorkDetail('${w.id}')">${renderCover(w, 'w-full aspect-[2/3]')}</div>`).join('')}
+              </div>
+            </div>
+          ` : `<div class="py-8 text-center text-[var(--text-muted)] text-[12px]">本月还没有留下足迹。</div>`}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 06. Wishlist · 心愿 & On Hold · 搁在半路
+    // =========================================================================
+    function renderWishlistView() {
+      const f = state.wishFilter;
+      let wishItems = state.data.works.filter(w => w.status === 'wishlist');
+      if (f.type !== 'all') wishItems = wishItems.filter(w => w.type === f.type);
+      if (f.query.trim()) {
+        const q = f.query.trim().toLowerCase();
+        wishItems = wishItems.filter(w => (w.title || '').toLowerCase().includes(q) || (w.creator || '').toLowerCase().includes(q));
+      }
+
+      const holdItems = state.data.works.filter(w => w.status === 'on_hold');
+
+      return `
+        <section>
+          <div class="section-heading">
+            <span class="en">The Drawer</span>
+            <span class="cn">心愿抽屉</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <input type="text" id="wish-search" class="field-input max-w-[200px]" placeholder="搜索心愿..." value="${esc(f.query)}">
+            <button class="pill ${f.type === 'all' ? 'active' : ''}" data-wish-type="all">全部</button>
+            <button class="pill ${f.type === 'book' ? 'active' : ''}" data-wish-type="book">想读</button>
+            <button class="pill ${f.type === 'film' ? 'active' : ''}" data-wish-type="film">想看电影</button>
+            <button class="pill ${f.type === 'series' ? 'active' : ''}" data-wish-type="series">想看剧</button>
+            <button class="pill ${f.type === 'podcast' ? 'active' : ''}" data-wish-type="podcast">想听</button>
+            <button class="pill ${f.type === 'game' ? 'active' : ''}" data-wish-type="game">想玩</button>
+          </div>
+
+          ${wishItems.length === 0 ? `
+            <div class="py-8 text-center text-[var(--text-muted)] text-[12px]">
+              心愿抽屉还是空的，想到什么再慢慢放进来吧。
+            </div>
+          ` : `
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
+              ${wishItems.map(w => `
+                <div class="flex flex-col">
+                  <div class="cursor-pointer" onclick="openWorkDetail('${w.id}')">${renderCover(w, 'w-full aspect-[2/3]')}</div>
+                  <div class="font-serif-cn font-bold text-[13px] mt-2 truncate cursor-pointer" onclick="openWorkDetail('${w.id}')">${esc(w.title)}</div>
+                  <div class="text-[11px] text-[var(--text-muted)] truncate">${MEDIA_CONFIG[w.type].label}${w.year ? ' · ' + esc(w.year) : ''}</div>
+                  <button class="btn-outline !py-1 !text-[11px] mt-1.5 w-full" onclick="changeWorkStatus('${w.id}', 'in_progress')">开始体验</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+
+        <section class="mt-12">
+          <div class="section-heading">
+            <span class="en">On Hold</span>
+            <span class="cn">搁在半路</span>
+          </div>
+          ${holdItems.length === 0 ? `
+            <div class="py-6 text-center text-[var(--text-muted)] text-[12px]">目前没有暂时搁置的作品。</div>
+          ` : `
+            <div class="space-y-3">
+              ${holdItems.map(w => `
+                <div class="bookmark-hold px-3.5 py-3 flex items-center justify-between gap-3 rounded-[2px]">
+                  <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="openWorkDetail('${w.id}')">
+                    ${renderCover(w, 'w-10 h-14')}
+                    <div class="min-w-0">
+                      <div class="font-serif-cn font-bold text-[14px] truncate">${esc(w.title)}</div>
+                      <div class="text-[12px] text-[var(--text-muted)] truncate">停在：${formatProgressText(w)}</div>
+                    </div>
+                  </div>
+                  <button class="btn-outline !bg-[var(--bg-ivory)] !py-1 !px-2.5 !text-[11px] shrink-0" onclick="changeWorkStatus('${w.id}', 'in_progress')">重新拾起</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 07. Library & Screening Room 统一集合视图
+    // =========================================================================
+    function renderCollectionView(group) {
+      const isLib = group === 'library';
+      const f = isLib ? state.libFilter : state.scrFilter;
+      const types = isLib ? ['book', 'podcast', 'article'] : ['film', 'series', 'documentary', 'video', 'game', 'comic'];
+
+      let items = state.data.works.filter(w => types.includes(w.type));
+      if (f.type !== 'all') items = items.filter(w => w.type === f.type);
+      if (f.status !== 'all') items = items.filter(w => w.status === f.status);
+      if (f.query.trim()) {
+        const q = f.query.trim().toLowerCase();
+        items = items.filter(w => (w.title || '').toLowerCase().includes(q) || (w.creator || '').toLowerCase().includes(q) || (w.originalTitle || '').toLowerCase().includes(q));
+      }
+      if (f.lang !== 'all') items = items.filter(w => w.language === f.lang);
+      if (f.country !== 'all') items = items.filter(w => w.country === f.country);
+      if (f.year !== 'all') items = items.filter(w => String(w.year) === f.year);
+
+      return `
+        <section>
+          <div class="section-heading">
+            <span class="en">${isLib ? 'Library' : 'Screening Room'}</span>
+            <span class="cn">${isLib ? '阅读与收听' : '观看与游戏'}</span>
+            <div class="ml-auto flex items-center gap-2">
+              <button class="btn-link !text-[11px]" onclick="toggleCollectionViewMode('${group}')">${f.view === 'grid' ? '切换列表' : '切换封面墙'}</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <input type="text" id="col-search-${group}" class="field-input max-w-[180px]" placeholder="搜索标题、创作者..." value="${esc(f.query)}">
+            <button class="pill ${f.type === 'all' ? 'active' : ''}" data-col-group="${group}" data-col-type="all">全部</button>
+            ${types.map(t => `<button class="pill ${f.type === t ? 'active' : ''}" data-col-group="${group}" data-col-type="${t}">${MEDIA_CONFIG[t].label}</button>`).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-5">
+            <button class="pill pill-brick ${f.status === 'all' ? 'active' : ''}" data-col-group="${group}" data-col-status="all">所有状态</button>
+            ${Object.entries(STATUS_LABELS).map(([k, v]) => `<button class="pill pill-brick ${f.status === k ? 'active' : ''}" data-col-group="${group}" data-col-status="${k}">${v}</button>`).join('')}
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="py-10 text-center text-[var(--text-muted)] text-[12px]">
+              这里还空空如也。点击右上角「+ 添加」开始收藏你的文化档案。
+            </div>
+          ` : f.view === 'grid' ? `
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
+              ${items.map(w => `
+                <div class="cursor-pointer" onclick="openWorkDetail('${w.id}')">
+                  ${renderCover(w, 'w-full aspect-[2/3]')}
+                  <div class="font-serif-cn font-bold text-[13px] mt-1.5 truncate">${esc(w.title)}</div>
+                  <div class="text-[11px] text-[var(--text-muted)] truncate">${getMediaVerb(w.type, w.status)}${w.year ? ' · ' + esc(w.year) : ''}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div>
+              ${items.map((w, i) => `
+                <div class="flex items-center gap-3 py-3 cursor-pointer ${i > 0 ? 'rule-thin' : ''}" onclick="openWorkDetail('${w.id}')">
+                  ${renderCover(w, 'w-11 h-16')}
+                  <div class="flex-1 min-w-0">
+                    <div class="font-serif-cn font-bold text-[14px] truncate">${esc(w.title)}</div>
+                    <div class="text-[12px] text-[var(--text-muted)] truncate">${MEDIA_CONFIG[w.type].label}${w.creator ? ' · ' + esc(w.creator) : ''}${w.year ? ' · ' + esc(w.year) : ''}</div>
+                  </div>
+                  <span class="stamp-status shrink-0">${getMediaVerb(w.type, w.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 08. Insights · 数据回顾
+    // =========================================================================
+    function renderInsightsView() {
+      const today = getTodayStr();
+      let logs = state.data.logs;
+      if (state.insightsRange === 'week') {
+        const wk = getWeekRange(today);
+        logs = logs.filter(l => wk.includes(l.date));
+      } else if (state.insightsRange === 'month') {
+        logs = logs.filter(l => l.date.startsWith(today.slice(0, 7)));
+      } else if (state.insightsRange === 'year') {
+        logs = logs.filter(l => l.date.startsWith(today.slice(0, 4)));
+      } else if (state.insightsRange === 'custom') {
+        logs = logs.filter(l => l.date >= state.insightsStart && l.date <= state.insightsEnd);
+      }
+
+      const touchedIds = new Set(logs.map(l => l.workId));
+      const touchedWorks = [...touchedIds].map(id => state.data.works.find(w => w.id === id)).filter(Boolean);
+      const completedPodcasts = logs.filter(l => l.isPodcastComplete).length;
+      const watchedEpisodes = logs.filter(l => l.episode !== null).length;
+
+      const mediaDist = {};
+      touchedWorks.forEach(w => {
+        const lbl = MEDIA_CONFIG[w.type].label;
+        mediaDist[lbl] = (mediaDist[lbl] || 0) + 1;
+      });
+
+      const completedCount = touchedWorks.filter(w => w.status === 'completed').length;
+
+      return `
+        <section>
+          <div class="section-heading">
+            <span class="en">Insights</span>
+            <span class="cn">数据回顾</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-6">
+            <button class="pill pill-brick ${state.insightsRange === 'week' ? 'active' : ''}" data-ins-range="week">本周</button>
+            <button class="pill pill-brick ${state.insightsRange === 'month' ? 'active' : ''}" data-ins-range="month">本月</button>
+            <button class="pill pill-brick ${state.insightsRange === 'year' ? 'active' : ''}" data-ins-range="year">本年</button>
+            <button class="pill pill-brick ${state.insightsRange === 'custom' ? 'active' : ''}" data-ins-range="custom">自定义</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[var(--border-line)] text-center">
+            <div><div class="font-serif-cn font-bold text-[26px]">${touchedIds.size}</div><div class="text-[11px] text-[var(--text-muted)]">接触作品</div></div>
+            <div><div class="font-serif-cn font-bold text-[26px]">${completedCount}</div><div class="text-[11px] text-[var(--text-muted)]">已完成</div></div>
+            <div><div class="font-serif-cn font-bold text-[26px]">${watchedEpisodes}</div><div class="text-[11px] text-[var(--text-muted)]">剧集集数</div></div>
+            <div><div class="font-serif-cn font-bold text-[26px]">${completedPodcasts}</div><div class="text-[11px] text-[var(--text-muted)]">听完播客</div></div>
+          </div>
+
+          ${Object.keys(mediaDist).length ? `
+            <div class="mt-7">
+              <div class="text-[12px] text-[var(--text-muted)] mb-2">媒介分布</div>
+              <div class="flex flex-wrap gap-2">
+                ${Object.entries(mediaDist).map(([k, v]) => `<span class="pill !cursor-default">${k} · ${v} 部</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${touchedWorks.length ? `
+            <div class="mt-7">
+              <div class="text-[12px] text-[var(--text-muted)] mb-3">作品封面墙</div>
+              <div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+                ${touchedWorks.map(w => `<div class="cursor-pointer" onclick="openWorkDetail('${w.id}')">${renderCover(w, 'w-full aspect-[2/3]')}</div>`).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="py-10 text-center text-[var(--text-muted)] text-[12px]">
+              这个时间范围内还没有足迹。不打卡，不计时。只是回头看看。
+            </div>
+          `}
+
+          <p class="mt-8 text-[11px] text-[var(--text-muted)] text-center opacity-80">
+            搁置或放弃不影响历史足迹。不累计个人体验时长，不生成成绩、排名或评价。
+          </p>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 09. 交互逻辑（ING、进度、排序、状态切换）
+    // =========================================================================
+    window.switchTab = function(tab) {
+      state.activeTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.jumpToDate = function(dStr) {
+      state.selectedDate = dStr;
+      state.homeRange = 'today';
+      state.activeTab = 'home';
+      render();
+    };
+
+    window.shiftMonth = function(delta) {
+      const [y, m] = state.selectedMonth.split('-').map(Number);
+      const dt = new Date(y, m - 1 + delta, 1);
+      state.selectedMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      render();
+    };
+
+    window.toggleCollectionViewMode = function(group) {
+      const f = group === 'library' ? state.libFilter : state.scrFilter;
+      f.view = f.view === 'grid' ? 'list' : 'grid';
+      render();
+    };
+
+    window.moveWorkOrder = function(id, dir) {
+      const list = state.data.works
+        .filter(w => w.status === 'in_progress')
+        .sort((a, b) => (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999));
+      const idx = list.findIndex(w => w.id === id);
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      list.forEach((w, i) => { w.sortOrder = i; });
+      saveData();
+      render();
+    };
+
+    window.startIng = function(workId, actionLabel) {
+      if (state.data.ingActivities.some(x => x.workId === workId)) {
+        showToast('这部作品已在「正在进行」中');
+        return;
+      }
+      state.data.ingActivities.unshift({
+        id: uid('ing'),
+        workId,
+        actionLabel,
+        startedAt: Date.now()
+      });
+      saveData();
+      render();
+      showToast('已开始，可在今日足迹顶部随时完成');
+    };
+
+    window.dismissIng = function(ingId) {
+      state.data.ingActivities = state.data.ingActivities.filter(x => x.id !== ingId);
+      saveData();
+      render();
+      showToast('已撤下，未留下记录');
+    };
+
+    window.completeIng = function(ingId) {
+      const ing = state.data.ingActivities.find(x => x.id === ingId);
+      if (!ing) return;
+      const w = state.data.works.find(x => x.id === ing.workId);
+      state.data.ingActivities = state.data.ingActivities.filter(x => x.id !== ingId);
+      if (w) {
+        if (w.type === 'series' || (w.type === 'documentary' && w.total > 1)) {
+          const nextEp = Number((w.progress && w.progress.current) || 0) + 1;
+          w.progress = { ...(w.progress || {}), current: nextEp, unit: '集' };
+          addFormalLog(w.id, `看完第 ${nextEp} 集`, getTodayStr(), getNowTimeStr(), { episode: nextEp });
+          if (w.total && nextEp >= Number(w.total)) {
+            w.status = 'completed';
+            w.completedDate = getTodayStr();
+          }
+        } else if (w.type === 'podcast') {
+          addFormalLog(w.id, '听完一期播客', getTodayStr(), getNowTimeStr(), { isPodcastComplete: true });
+        } else if (w.type === 'film' || w.type === 'video' || w.type === 'article') {
+          w.status = 'completed';
+          w.completedDate = getTodayStr();
+          addFormalLog(w.id, `标记为${getMediaVerb(w.type, 'completed')}`);
+        } else {
+          addFormalLog(w.id, `完成了本次「${ing.actionLabel}」`);
+        }
+        w.updatedAt = Date.now();
+      }
+      saveData();
+      render();
+      showToast('已记录一条正式足迹');
+    };
+
+    window.handleQuickComplete = function(workId) {
+      const w = state.data.works.find(x => x.id === workId);
+      if (!w) return;
+      if (w.type === 'series' || (w.type === 'documentary' && w.total > 1)) {
+        const nextEp = Number((w.progress && w.progress.current) || 0) + 1;
+        w.progress = { ...(w.progress || {}), current: nextEp, unit: '集' };
+        addFormalLog(w.id, `看完第 ${nextEp} 集`, getTodayStr(), getNowTimeStr(), { episode: nextEp });
+        if (w.total && nextEp >= Number(w.total)) {
+          w.status = 'completed';
+          w.completedDate = getTodayStr();
+        }
+        saveData();
+        render();
+        showToast(`已看完第 ${nextEp} 集`);
+      } else if (w.type === 'podcast') {
+        addFormalLog(w.id, '听完一期播客', getTodayStr(), getNowTimeStr(), { isPodcastComplete: true });
+        showToast('已记录：听完一期播客');
+        render();
+      } else if (w.type === 'film' || w.type === 'video' || w.type === 'article') {
+        w.status = 'completed';
+        w.completedDate = getTodayStr();
+        addFormalLog(w.id, `标记为${getMediaVerb(w.type, 'completed')}`);
+        saveData();
+        render();
+        showToast(`已${getMediaVerb(w.type, 'completed')}`);
+      } else {
+        toggleInlineProgress(workId);
+      }
+    };
+
+    window.toggleInlineProgress = function(workId) {
+      state.inlineProgressId = state.inlineProgressId === workId ? null : workId;
+      render();
+    };
+
+    window.saveInlineProgress = function(workId) {
+      const input = document.getElementById(`inline-prog-input-${workId}`);
+      if (!input) return;
+      const val = input.value.trim();
+      const w = state.data.works.find(x => x.id === workId);
+      if (!w || !val) return;
+      const num = parseFloat(val);
+      if (!isNaN(num) && String(num) === val) {
+        w.progress = { ...(w.progress || {}), current: num, unit: (MEDIA_CONFIG[w.type] && MEDIA_CONFIG[w.type].unit) || '' };
+        addFormalLog(w.id, `更新进度至 ${num} ${w.progress.unit}`);
+      } else {
+        w.progress = { ...(w.progress || {}), mode: 'text', text: val };
+        addFormalLog(w.id, `更新进度至 ${val}`);
+      }
+      w.updatedAt = Date.now();
+      state.inlineProgressId = null;
+      saveData();
+      render();
+      showToast('进度已更新并记入足迹');
+    };
+
+    window.changeWorkStatus = function(workId, newStatus) {
+      const w = state.data.works.find(x => x.id === workId);
+      if (!w) return;
+      w.status = newStatus;
+      if (newStatus === 'completed') {
+        w.completedDate = getTodayStr();
+      }
+      w.updatedAt = Date.now();
+      saveData();
+      render();
+      showToast(`状态已切换为：${getMediaVerb(w.type, newStatus)}`);
+    };
+
+    // =========================================================================
+    // 10. 弹窗：快速添加、作品详情、编辑足迹、全局搜索、设置与备份
+    // =========================================================================
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    window.openQuickAddModal = function() {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet">
+            <div class="flex items-baseline justify-between mb-4 border-b border-[var(--border-line)] pb-2">
+              <div><span class="font-serif-en italic text-[18px] text-[var(--accent-brick)]">Quick Add</span> <span class="font-serif-cn font-bold text-[15px] ml-1">快速添加</span></div>
+              <button class="btn-link" onclick="closeModal()">关闭</button>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+              <input type="text" id="qa-search-q" class="field-input flex-1" placeholder="输入书名/电影/播客关键词尝试检索...">
+              <button class="btn-outline shrink-0" onclick="runExternalSearch()">检索</button>
+            </div>
+            <div id="qa-search-results" class="mb-3 space-y-2 hidden"></div>
+
+            <div class="grid grid-cols-2 gap-3 mb-3">
+              <div>
+                <label class="text-[11px] text-[var(--text-muted)]">媒介类型</label>
+                <select id="qa-type" class="field-input mt-1">
+                  ${Object.entries(MEDIA_CONFIG).map(([k, v]) => `<option value="${k}">${v.label} · ${v.en}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] text-[var(--text-muted)]">当前状态</label>
+                <select id="qa-status" class="field-input mt-1">
+                  <option value="in_progress">进行中</option>
+                  <option value="wishlist">心愿单</option>
+                  <option value="completed">已完成</option>
+                  <option value="on_hold">暂时搁置</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] text-[var(--text-muted)]">作品标题 *</label>
+                <input type="text" id="qa-title" class="field-input mt-1" placeholder="必填，仅标题即可保存">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] text-[var(--text-muted)]">创作者（作者/导演/主播）</label>
+                  <input type="text" id="qa-creator" class="field-input mt-1" placeholder="选填">
+                </div>
+                <div>
+                  <label class="text-[11px] text-[var(--text-muted)]">总页数 / 总集数</label>
+                  <input type="number" id="qa-total" class="field-input mt-1" placeholder="未知可留空">
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] text-[var(--text-muted)]">封面图片 URL</label>
+                <input type="text" id="qa-cover" class="field-input mt-1" placeholder="留空将自动生成纸质文字封面">
+              </div>
+              <div>
+                <label class="text-[11px] text-[var(--text-muted)]">缘起 · How We Met（如何遇见这部作品）</label>
+                <input type="text" id="qa-origin" class="field-input mt-1" placeholder="朋友推荐、书店偶遇……">
+              </div>
+
+              <details class="border border-[var(--border-line)] rounded-[3px] p-2.5">
+                <summary class="text-[12px] text-[var(--text-muted)] cursor-pointer">更多资料（原名、年份、国家、语言、简介等）</summary>
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                  <input type="text" id="qa-orig-title" class="field-input" placeholder="外文原名">
+                  <input type="text" id="qa-year" class="field-input" placeholder="年份">
+                  <input type="text" id="qa-country" class="field-input" placeholder="国家/地区">
+                  <input type="text" id="qa-lang" class="field-input" placeholder="语言">
+                </div>
+                <textarea id="qa-summary" class="field-input mt-3" rows="2" placeholder="内容简介"></textarea>
+              </details>
+
+              <label class="flex items-center gap-2 text-[12px] text-[var(--text-muted)] cursor-pointer">
+                <input type="checkbox" id="qa-started-before">
+                <span>以前就开始了（不分配虚假日期，不计入今日统计）</span>
+              </label>
+            </div>
+
+            <div class="flex justify-end gap-2 mt-5 pt-3 border-t border-[var(--border-line)]">
+              <button class="btn-outline" onclick="closeModal()">取消</button>
+              <button class="btn-primary" onclick="saveQuickAdd()">保存作品</button>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    window.runExternalSearch = async function() {
+      const q = document.getElementById('qa-search-q').value.trim();
+      const box = document.getElementById('qa-search-results');
+      if (!q) return;
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="text-[12px] text-[var(--text-muted)] py-2">正在轻盈检索公开资料库……</div>`;
+      try {
+        const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=4`);
+        const json = await res.json();
+        const items = json.items || [];
+        if (!items.length) {
+          box.innerHTML = `<div class="text-[12px] text-[var(--text-muted)] py-1">未找到匹配结果，可直接手动填写保存。</div>`;
+          return;
+        }
+        box.innerHTML = items.map((it, idx) => {
+          const info = it.volumeInfo || {};
+          const title = info.title || '';
+          const creator = (info.authors || []).join(', ');
+          const year = (info.publishedDate || '').slice(0, 4);
+          const total = info.pageCount || '';
+          const cover = info.imageLinks ? (info.imageLinks.thumbnail || '').replace('http://', 'https://') : '';
+          return `<div class="flex items-center gap-2.5 p-2 border border-[var(--border-line)] rounded-[3px] cursor-pointer hover:border-[var(--accent-brick)]" onclick="fillSearchResult(${JSON.stringify(title).replace(/"/g,'&quot;')}, ${JSON.stringify(creator).replace(/"/g,'&quot;')}, '${year}', '${total}', ${JSON.stringify(cover).replace(/"/g,'&quot;')})">
+            ${cover ? `<img src="${cover}" class="w-8 h-11 object-cover rounded-[2px]">` : `<div class="w-8 h-11 bg-[#EAE2D3] rounded-[2px]"></div>`}
+            <div class="min-w-0 flex-1">
+              <div class="text-[12px] font-medium truncate">${esc(title)}</div>
+              <div class="text-[11px] text-[var(--text-muted)] truncate">${esc(creator)} ${year ? '· ' + year : ''}</div>
+            </div>
+          </div>`;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="text-[12px] text-[var(--text-muted)] py-1">检索服务暂时不可用，仍可仅凭标题直接手动保存。</div>`;
+      }
+    };
+
+    window.fillSearchResult = function(title, creator, year, total, cover) {
+      document.getElementById('qa-title').value = title;
+      document.getElementById('qa-creator').value = creator;
+      document.getElementById('qa-year').value = year;
+      document.getElementById('qa-total').value = total;
+      document.getElementById('qa-cover').value = cover;
+      document.getElementById('qa-search-results').classList.add('hidden');
+      showToast('已自动填充部分资料，可自由修改');
+    };
+
+    window.saveQuickAdd = function() {
+      const title = document.getElementById('qa-title').value.trim();
+      if (!title) {
+        showToast('请至少填写作品标题');
+        return;
+      }
+      const dup = state.data.works.find(w => w.title.trim().toLowerCase() === title.toLowerCase());
+      if (dup && !confirm(`档案中已存在同名作品「${dup.title}」，仍要继续新建吗？`)) {
+        return;
+      }
+      const work = {
+        id: uid('work'),
+        type: document.getElementById('qa-type').value,
+        status: document.getElementById('qa-status').value,
+        title,
+        creator: document.getElementById('qa-creator').value.trim(),
+        total: document.getElementById('qa-total').value ? Number(document.getElementById('qa-total').value) : null,
+        coverUrl: document.getElementById('qa-cover').value.trim(),
+        origin: document.getElementById('qa-origin').value.trim(),
+        originalTitle: document.getElementById('qa-orig-title').value.trim(),
+        year: document.getElementById('qa-year').value.trim(),
+        country: document.getElementById('qa-country').value.trim(),
+        language: document.getElementById('qa-lang').value.trim(),
+        summary: document.getElementById('qa-summary').value.trim(),
+        startedBefore: document.getElementById('qa-started-before').checked,
+        progress: { current: 0, unit: (MEDIA_CONFIG[document.getElementById('qa-type').value] || {}).unit || '' },
+        sortOrder: state.data.works.length,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.data.works.push(work);
+      saveData();
+      closeModal();
+      render();
+      showToast(`已收录「${title}」`);
+    };
+
+    window.openWorkDetail = function(workId) {
+      const w = state.data.works.find(x => x.id === workId);
+      if (!w) return;
+      const cfg = MEDIA_CONFIG[w.type] || MEDIA_CONFIG.book;
+      const pct = getProgressPercent(w);
+      const logs = state.data.logs.filter(l => l.workId === w.id).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet">
+            <div class="flex justify-end mb-2">
+              <button class="btn-link" onclick="closeModal()">关闭</button>
+            </div>
+            <div class="flex gap-4">
+              ${renderCover(w, 'w-24 h-36')}
+              <div class="flex-1 min-w-0">
+                <div class="font-serif-en italic text-[12px] text-[var(--accent-brick)]">${cfg.en}</div>
+                <h2 class="font-serif-cn font-bold text-[20px] leading-snug mt-0.5">${esc(w.title)}</h2>
+                ${w.originalTitle ? `<div class="text-[12px] text-[var(--text-muted)] mt-0.5">${esc(w.originalTitle)}</div>` : ''}
+                <div class="text-[12px] text-[var(--text-muted)] mt-1">${esc(w.creator || '')}${w.year ? ' · ' + esc(w.year) : ''}</div>
+                <div class="mt-2"><span class="stamp-status">${getMediaVerb(w.type, w.status)}</span></div>
+                <div class="text-[12px] mt-2">${formatProgressText(w)}</div>
+                ${pct !== null ? `<div class="progress-track mt-1"><div class="progress-fill" style="width:${pct}%"></div></div>` : ''}
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[var(--border-line)]">
+              <div class="text-[11px] text-[var(--text-muted)] mb-2">切换状态</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${Object.keys(STATUS_LABELS).map(st => `<button class="pill pill-brick ${w.status === st ? 'active' : ''}" onclick="changeWorkStatus('${w.id}', '${st}'); openWorkDetail('${w.id}')">${getMediaVerb(w.type, st)}</button>`).join('')}
+              </div>
+            </div>
+
+            ${w.origin ? `<div class="mt-5"><div class="text-[11px] text-[var(--text-muted)]">缘起 · How We Met</div><p class="text-[13px] mt-1">${esc(w.origin)}</p></div>` : ''}
+            ${w.summary ? `<div class="mt-4"><div class="text-[11px] text-[var(--text-muted)]">内容简介</div><p class="text-[13px] mt-1 text-[var(--text-main)]">${esc(w.summary)}</p></div>` : ''}
+
+            <div class="mt-6 pt-4 border-t border-[var(--border-line)]">
+              <div class="flex items-baseline justify-between mb-2">
+                <div><span class="font-serif-en italic text-[15px] text-[var(--accent-brick)]">History</span> <span class="font-serif-cn font-bold text-[13px] ml-1">作品足迹</span></div>
+              </div>
+              ${logs.length === 0 ? `<p class="text-[12px] text-[var(--text-muted)]">还没有关于这部作品的足迹。</p>` : logs.map(l => `
+                <div class="flex items-baseline gap-3 py-2 rule-dashed first:border-t-0 text-[12px]">
+                  <span class="text-[var(--text-muted)] shrink-0">${esc(l.date)} ${esc(l.time)}</span>
+                  <span class="flex-1">${esc(l.content)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[var(--border-line)] flex justify-between items-center">
+              <button class="btn-link text-red-700" onclick="deleteWork('${w.id}')">删除作品</button>
+              <button class="btn-outline" onclick="closeModal()">完成</button>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    window.deleteWork = function(workId) {
+      if (!confirm('确定要删除这部作品吗？相关足迹也会一并移除。')) return;
+      state.data.works = state.data.works.filter(w => w.id !== workId);
+      state.data.logs = state.data.logs.filter(l => l.workId !== workId);
+      state.data.ingActivities = state.data.ingActivities.filter(i => i.workId !== workId);
+      saveData();
+      closeModal();
+      render();
+      showToast('已删除作品');
+    };
+
+    window.openEditLogModal = function(logId) {
+      const log = state.data.logs.find(l => l.id === logId);
+      if (!log) return;
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet max-w-[420px]">
+            <div class="font-serif-cn font-bold text-[15px] mb-3">编辑足迹</div>
+            <div class="space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <input type="date" id="el-date" class="field-input" value="${esc(log.date)}">
+                <input type="time" id="el-time" class="field-input" value="${esc(log.time)}">
+              </div>
+              <input type="text" id="el-content" class="field-input" value="${esc(log.content)}">
+            </div>
+            <div class="flex justify-between items-center mt-5">
+              <button class="btn-link text-red-700" onclick="deleteLog('${log.id}')">删除</button>
+              <div class="flex gap-2">
+                <button class="btn-outline" onclick="closeModal()">取消</button>
+                <button class="btn-primary" onclick="saveEditLog('${log.id}')">保存</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    window.saveEditLog = function(logId) {
+      const log = state.data.logs.find(l => l.id === logId);
+      if (!log) return;
+      log.date = document.getElementById('el-date').value || log.date;
+      log.time = document.getElementById('el-time').value || log.time;
+      log.content = document.getElementById('el-content').value.trim() || log.content;
+      saveData();
+      closeModal();
+      render();
+      showToast('足迹已更新');
+    };
+
+    window.deleteLog = function(logId) {
+      state.data.logs = state.data.logs.filter(l => l.id !== logId);
+      saveData();
+      closeModal();
+      render();
+      showToast('已删除该条足迹');
+    };
+
+    function openBackfillLogModal() {
+      if (state.data.works.length === 0) {
+        showToast('请先添加至少一部作品');
+        return;
+      }
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet max-w-[440px]">
+            <div class="font-serif-cn font-bold text-[15px] mb-3">补录足迹</div>
+            <div class="space-y-3">
+              <select id="bf-work" class="field-input">
+                ${state.data.works.map(w => `<option value="${w.id}">${esc(w.title)}（${MEDIA_CONFIG[w.type].label}）</option>`).join('')}
+              </select>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="date" id="bf-date" class="field-input" value="${state.selectedDate}">
+                <input type="time" id="bf-time" class="field-input" value="${getNowTimeStr()}">
+              </div>
+              <input type="text" id="bf-content" class="field-input" placeholder="如：阅读至第 80 页 / 看完第 3 集">
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+              <button class="btn-outline" onclick="closeModal()">取消</button>
+              <button class="btn-primary" onclick="saveBackfillLog()">保存足迹</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.saveBackfillLog = function() {
+      const workId = document.getElementById('bf-work').value;
+      const date = document.getElementById('bf-date').value || state.selectedDate;
+      const time = document.getElementById('bf-time').value || getNowTimeStr();
+      const content = document.getElementById('bf-content').value.trim();
+      if (!content) {
+        showToast('请填写足迹内容');
+        return;
+      }
+      addFormalLog(workId, content, date, time);
+      closeModal();
+      render();
+      showToast('已补录足迹');
+    };
+
+    function openSettingsModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet max-w-[460px]">
+            <div class="flex items-baseline justify-between mb-4 border-b border-[var(--border-line)] pb-2">
+              <div><span class="font-serif-en italic text-[17px] text-[var(--accent-brick)]">Backup</span> <span class="font-serif-cn font-bold text-[15px] ml-1">设置与数据备份</span></div>
+              <button class="btn-link" onclick="closeModal()">关闭</button>
+            </div>
+
+            <div class="space-y-5">
+              <div>
+                <label class="text-[11px] text-[var(--text-muted)]">档案馆名称</label>
+                <div class="flex gap-2 mt-1">
+                  <input type="text" id="set-archive-name" class="field-input" value="${esc(state.data.settings.archiveName)}">
+                  <button class="btn-primary shrink-0" onclick="saveArchiveName()">保存</button>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--border-line)]">
+                <div class="text-[12px] font-medium mb-2">导出 / 恢复 JSON 备份</div>
+                <div class="flex flex-wrap gap-2">
+                  <button class="btn-outline" onclick="exportBackupJSON()">↓ 导出完整备份</button>
+                  <label class="btn-outline cursor-pointer">
+                    ↑ 导入 JSON 备份
+                    <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+                  </label>
+                </div>
+                <p class="text-[11px] text-[var(--text-muted)] mt-2">包含作品资料、状态、进度、足迹及个人设置。</p>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--border-line)]">
+                <button class="btn-link text-red-700" onclick="clearAllData()">清空所有数据</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.saveArchiveName = function() {
+      const val = document.getElementById('set-archive-name').value.trim();
+      if (!val) return;
+      state.data.settings.archiveName = val;
+      saveData();
+      render();
+      showToast('档案馆名称已更新');
+    };
+
+    window.exportBackupJSON = function() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `culture-archive-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下载 JSON 备份');
+    };
+
+    window.importBackupJSON = function(evt) {
+      const file = evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.works) || !Array.isArray(parsed.logs)) {
+            showToast('备份文件格式无效');
+            return;
+          }
+          if (!confirm(`检测到 ${parsed.works.length} 部作品、${parsed.logs.length} 条足迹。\n点击「确定」将覆盖恢复当前数据。`)) return;
+          state.data = {
+            works: parsed.works,
+            logs: parsed.logs,
+            ingActivities: Array.isArray(parsed.ingActivities) ? parsed.ingActivities : [],
+            settings: parsed.settings || { archiveName: '私人文化档案馆' }
+          };
+          saveData();
+          closeModal();
+          render();
+          showToast('备份已恢复');
+        } catch (e) {
+          showToast('解析备份文件失败');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.clearAllData = function() {
+      if (!confirm('确定要清空所有作品与足迹吗？此操作无法撤销。')) return;
+      state.data = defaultData();
+      saveData();
+      closeModal();
+      render();
+      showToast('已清空所有数据');
+    };
+
+    function openGlobalSearchModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet max-w-[480px]">
+            <div class="flex gap-2 mb-3">
+              <input type="text" id="gs-input" class="field-input flex-1" placeholder="搜索所有作品标题、原名、创作者..." autofocus>
+              <button class="btn-link" onclick="closeModal()">关闭</button>
+            </div>
+            <div id="gs-results" class="space-y-2 max-h-[50vh] overflow-y-auto">
+              <div class="text-[12px] text-[var(--text-muted)] py-4 text-center">输入关键词开始检索</div>
+            </div>
+          </div>
+        </div>
+      `;
+      const input = document.getElementById('gs-input');
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        const box = document.getElementById('gs-results');
+        if (!q) {
+          box.innerHTML = `<div class="text-[12px] text-[var(--text-muted)] py-4 text-center">输入关键词开始检索</div>`;
+          return;
+        }
+        const hits = state.data.works.filter(w =>
+          (w.title || '').toLowerCase().includes(q) ||
+          (w.originalTitle || '').toLowerCase().includes(q) ||
+          (w.creator || '').toLowerCase().includes(q)
+        );
+        if (!hits.length) {
+          box.innerHTML = `<div class="text-[12px] text-[var(--text-muted)] py-4 text-center">未找到匹配作品</div>`;
+          return;
+        }
+        box.innerHTML = hits.map(w => `
+          <div class="flex items-center gap-3 p-2 border-b border-[var(--border-line)] cursor-pointer hover:bg-[var(--bg-paper)]" onclick="openWorkDetail('${w.id}')">
+            ${renderCover(w, 'w-9 h-12')}
+            <div class="min-w-0 flex-1">
+              <div class="font-serif-cn font-bold text-[13px] truncate">${esc(w.title)}</div>
+              <div class="text-[11px] text-[var(--text-muted)] truncate">${MEDIA_CONFIG[w.type].label} · ${getMediaVerb(w.type, w.status)}</div>
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    // =========================================================================
+    // 11. 事件绑定
+    // =========================================================================
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-home-range]').forEach(btn => {
+        btn.onclick = () => { state.homeRange = btn.dataset.homeRange; render(); };
+      });
+      const prevDay = document.getElementById('btn-prev-day');
+      if (prevDay) prevDay.onclick = () => { state.selectedDate = addDays(state.selectedDate, -1); render(); };
+      const nextDay = document.getElementById('btn-next-day');
+      if (nextDay) nextDay.onclick = () => { state.selectedDate = addDays(state.selectedDate, 1); render(); };
+      const goToday = document.getElementById('btn-go-today');
+      if (goToday) goToday.onclick = () => { state.selectedDate = getTodayStr(); render(); };
+      const backfill = document.getElementById('btn-backfill-log');
+      if (backfill) backfill.onclick = openBackfillLogModal;
+
+      document.querySelectorAll('[data-wish-type]').forEach(btn => {
+        btn.onclick = () => { state.wishFilter.type = btn.dataset.wishType; render(); };
+      });
+      const wishSearch = document.getElementById('wish-search');
+      if (wishSearch) wishSearch.oninput = () => { state.wishFilter.query = wishSearch.value; render(); };
+
+      document.querySelectorAll('[data-col-type]').forEach(btn => {
+        btn.onclick = () => {
+          const f = btn.dataset.colGroup === 'library' ? state.libFilter : state.scrFilter;
+          f.type = btn.dataset.colType;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-col-status]').forEach(btn => {
+        btn.onclick = () => {
+          const f = btn.dataset.colGroup === 'library' ? state.libFilter : state.scrFilter;
+          f.status = btn.dataset.colStatus;
+          render();
+        };
+      });
+      ['library', 'screening'].forEach(g => {
+        const el = document.getElementById(`col-search-${g}`);
+        if (el) el.oninput = () => {
+          const f = g === 'library' ? state.libFilter : state.scrFilter;
+          f.query = el.value;
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-ins-range]').forEach(btn => {
+        btn.onclick = () => { state.insightsRange = btn.dataset.insRange; render(); };
+      });
+    }
+
+    // 静态全局入口绑定
+    document.querySelectorAll('[data-tab]').forEach(el => {
+      el.addEventListener('click', () => switchTab(el.dataset.tab));
+    });
+    document.getElementById('btn-quick-add').addEventListener('click', openQuickAddModal);
+    document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
+    document.getElementById('btn-archive-title').addEventListener('click', openSettingsModal);
+    document.getElementById('btn-global-search').addEventListener('click', openGlobalSearchModal);
+
+    // 首次渲染
+    render();
+  </script>
+</body>
+</html>
